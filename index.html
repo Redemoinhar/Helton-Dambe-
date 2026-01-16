@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hélton Dambe | Engenheiro Informático & Técnico de TI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis CSS para temas e cores */
+        :root {
+            --primary-color: #0066cc;
+            --primary-dark: #0052a3;
+            --secondary-color: #00a86b;
+            --accent-color: #ff6b35;
+            --dark-color: #121826;
+            --light-color: #f8fafc;
+            --gray-color: #64748b;
+            --gray-light: #e2e8f0;
+            --gray-dark: #334155;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --box-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --section-spacing: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Estilos para os botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #0da271;
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .dark-mode header {
+            background-color: rgba(18, 24, 38, 0.97);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 28px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .dark-mode .nav-menu a {
+            color: var(--light-color);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle, .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .theme-toggle:hover, .mobile-menu-btn:hover {
+            background-color: var(--gray-light);
+        }
+
+        .dark-mode .theme-toggle, .dark-mode .mobile-menu-btn {
+            color: var(--light-color);
+        }
+
+        .dark-mode .theme-toggle:hover, .dark-mode .mobile-menu-btn:hover {
+            background-color: var(--gray-dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 50%;
+            height: 120%;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: -1;
+        }
+
+        .dark-mode .hero::before {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.15) 0%, rgba(255, 107, 53, 0.08) 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 102, 204, 0.2);
+        }
+
+        .dark-mode .hero-badge {
+            background-color: rgba(0, 102, 204, 0.2);
+            border-color: rgba(0, 102, 204, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(255, 107, 53, 0.3);
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .dark-mode .hero p {
+            color: #cbd5e1;
+        }
+
+        .typewriter-container {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            min-height: 40px;
+        }
+
+        .typewriter {
+            color: var(--accent-color);
+            border-right: 3px solid var(--primary-color);
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .hero-contact-channels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-channel {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .dark-mode .contact-channel {
+            background-color: #1e293b;
+            color: var(--light-color);
+            border-color: var(--gray-dark);
+        }
+
+        .contact-channel:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-lg);
+            color: var(--primary-color);
+        }
+
+        .contact-channel.whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+        }
+
+        .contact-channel.whatsapp:hover {
+            background-color: #1da851;
+            color: white;
+        }
+
+        .contact-channel.phone {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .contact-channel.phone:hover {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        /* Section Common Styles */
+        section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .section-title p {
+            color: #cbd5e1;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .dark-mode .about-text h3 {
+            color: var(--light-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray-color);
+            font-size: 1.05rem;
+        }
+
+        .dark-mode .about-text p {
+            color: #cbd5e1;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .stat-item {
+            background-color: #1e293b;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-text {
+            font-weight: 500;
+            color: var(--gray-color);
+        }
+
+        .dark-mode .stat-text {
+            color: #cbd5e1;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--accent-color);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* Skills Section */
+        .skills-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+
+        .skills-tab {
+            padding: 12px 24px;
+            background-color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray-color);
+            border: 1px solid var(--gray-light);
+        }
+
+        .dark-mode .skills-tab {
+            background-color: #1e293b;
+            border-color: var(--gray-dark);
+            color: #cbd5e1;
+        }
+
+        .skills-tab.active, .skills-tab:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .skills-content {
+            display: none;
+        }
+
+        .skills-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .skills-category {
+            margin-bottom: 40px;
+        }
+
+        .skills-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dark-mode .skills-category h3 {
+            color: var(--light-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .skill-item {
+            background-color: #1e293b;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-level {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            background-color: rgba(0, 102, 204, 0.1);
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        .dark-mode .skill-level {
+            background-color: rgba(0, 102, 204, 0.2);
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dark-mode .skill-bar {
+            background-color: var(--gray-dark);
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        /* Services Section */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .dark-mode .service-card {
+            background-color: #1e293b;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 102, 204, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .dark-mode .service-card h3 {
+            color: var(--light-color);
+        }
+
+        .service-card p {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+        }
+
+        .dark-mode .service-card p {
+            color: #cbd5e1;
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            margin-bottom: 10px;
+            color: var(--gray-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .dark-mode .service-features li {
+            color: #cbd5e1;
+        }
+
+        .service-features i {
+            color: var(--success-color);
+            margin-top: 3px;
+        }
+
+        /* Projects Section */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            background-color: white;
+            border: 1px solid var(--gray-light);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray-color);
+        }
+
+        .dark-mode .filter-btn {
+            background-color: #1e293b;
+            border-color: var(--gray-dark);
+            color: #cbd5e1;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .project-card {
+            background-color: #1e293b;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .project-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .dark-mode .project-content h3 {
+            color: var(--light-color);
+        }
+
+        .project-content p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .dark-mode .project-content p {
+            color: #cbd5e1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .dark-mode .tech-tag {
+            background-color: rgba(0, 102, 204, 0.2);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .dark-mode .contact-icon {
+            background-color: rgba(0, 102, 204, 0.2);
+        }
+
+        .contact-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .dark-mode .contact-details h3 {
+            color: var(--light-color);
+        }
+
+        .contact-details p {
+            color: var(--gray-color);
+            margin-bottom: 5px;
+        }
+
+        .dark-mode .contact-details p {
+            color: #cbd5e1;
+        }
+
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .dark-mode .social-link {
+            background-color: rgba(0, 102, 204, 0.2);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .social-link.linkedin:hover { background-color: #0077b5; }
+        .social-link.github:hover { background-color: #333; }
+        .social-link.facebook:hover { background-color: #1877f2; }
+        .social-link.instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .social-link.twitter:hover { background-color: #1da1f2; }
+
+        .contact-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .dark-mode .contact-form {
+            background-color: #1e293b;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .dark-mode .form-group label {
+            color: var(--light-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background-color: white;
+            color: var(--dark-color);
+            font-size: 1rem;
+        }
+
+        .dark-mode .form-control {
+            background-color: #0f172a;
+            border-color: var(--gray-dark);
+            color: var(--light-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            width: 100%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 40px;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dark-mode .modal-content {
+            background-color: #1e293b;
+            color: var(--light-color);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background-color: var(--gray-light);
+            color: var(--danger-color);
+        }
+
+        .dark-mode .modal-close:hover {
+            background-color: var(--gray-dark);
+        }
+
+        .modal-body {
+            margin-top: 20px;
+        }
+
+        .pdf-viewer {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero, .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            
+            .hero-image, .about-image {
+                margin-top: 50px;
+                max-width: 80%;
+            }
+            
+            .about-image::before {
+                display: none;
+            }
+            
+            .hero::before {
+                width: 80%;
+                height: 60%;
+                top: 10%;
+                right: -20%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                padding: 30px;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .dark-mode .nav-menu {
+                background-color: var(--dark-color);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-form {
+                padding: 30px 25px;
+            }
+            
+            .services-container, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-btns, .hero-contact-channels {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn, .contact-channel {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .project-filters, .skills-tabs {
+                gap: 8px;
+            }
+            
+            .filter-btn, .skills-tab {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-laptop-code"></i>
+                Helton<span>Dambe</span>
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre Mim</a></li>
+                <li><a href="#skills">Competências</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                                <li><a href="#contact">Contactos</a></li>
+                <li>
+                    <button class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-certificate"></i> Engenheiro Informático & Técnico de TI
+                </div>
+                <h1>Soluções Completas em <span>Tecnologia</span></h1>
+                <div class="typewriter-container">
+                    <span class="typewriter" id="typewriter-text"></span>
+                </div>
+                <p>Especializado em hardware, software, redes, desenvolvimento web e suporte técnico. Ofereço soluções tecnológicas completas para empresas e particulares em Moçambique e internacionalmente.</p>
+                
+                <div class="hero-btns">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-briefcase"></i> Ver Meu Trabalho
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Falar Comigo
+                    </a>
+                                   </div>
+                
+                <div class="hero-contact-channels">
+                    <a href="https://wa.me/258870404777" target="_blank" class="contact-channel whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="tel:+258834566849" class="contact-channel phone">
+                        <i class="fas fa-phone"></i> Ligar Agora
+                    </a>
+                    <a href="mailto:heltondambe@gmail.com" class="contact-channel">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre Mim</h2>
+                <p>Profissional de TI com experiência abrangente em hardware, software, redes e desenvolvimento web</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Helton de Edson Dambe - Especialista em Tecnologia</h3>
+                    <p>Sou um profissional de TI com formação em Engenharia Informática e experiência prática em diversas áreas da tecnologia. Minha abordagem combina conhecimento técnico profundo com soluções práticas para resolver problemas reais.</p>
+                    <p>Trabalho com foco em fornecer soluções completas que atendam às necessidades específicas de cada cliente, seja em Moçambique ou no mercado internacional. Minha experiência abrange desde montagem e manutenção de hardware até desenvolvimento de software e configuração de redes.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">2+</div>
+                            <div class="stat-text">Anos de Experiência</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-text">Projetos Concluídos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-text">Satisfação do Cliente</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="../img/file_00000000402c72469f6500dd05c1f76b.png" alt="Hélton Dambe - Engenheiro Informático">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>Competências Técnicas</h2>
+                <p>Domínio completo em hardware, software, redes e desenvolvimento web</p>
+            </div>
+            
+            <div class="skills-tabs">
+                <button class="skills-tab active" data-tab="hardware">
+                    <i class="fas fa-microchip"></i> Hardware
+                </button>
+                <button class="skills-tab" data-tab="software">
+                    <i class="fas fa-code"></i> Software & Web
+                </button>
+                <button class="skills-tab" data-tab="networks">
+                    <i class="fas fa-network-wired"></i> Redes & Segurança
+                </button>
+                <button class="skills-tab" data-tab="professional">
+                    <i class="fas fa-user-tie"></i> Competências Profissionais
+                </button>
+            </div>
+            
+            <!-- Hardware Skills -->
+            <div id="hardware-skills" class="skills-content active">
+                <div class="skills-category">
+                    <h3><i class="fas fa-desktop"></i> Montagem & Manutenção de Hardware</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-computer"></i> Montagem de PCs
+                                </div>
+                                <span class="skill-level">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="95"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Montagem personalizada de computadores para gaming, trabalho e servidores.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-tools"></i> Manutenção & Reparação
+                                </div>
+                                <span class="skill-level">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="90"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Diagnóstico e reparação de problemas de hardware em computadores e laptops.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-print"></i> Impressoras & Periféricos
+                                </div>
+                                <span class="skill-level">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Instalação, configuração e manutenção de impressoras e dispositivos periféricos.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-server"></i> Servidores & Storage
+                                </div>
+                                <span class="skill-level">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="80"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Configuração e manutenção de servidores e sistemas de armazenamento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Software & Web Skills -->
+            <div id="software-skills" class="skills-content">
+                <div class="skills-category">
+                    <h3><i class="fas fa-code"></i> Desenvolvimento Web & Software</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fab fa-html5"></i> Frontend Development
+                                </div>
+                                <span class="skill-level">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="92"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">HTML5, CSS3, JavaScript, React, Vue.js - Sites responsivos e modernos.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-server"></i> Backend Development
+                                </div>
+                                <span class="skill-level">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Node.js, Python, PHP, Bases de dados SQL e NoSQL.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-mobile-alt"></i> Desenvolvimento Mobile
+                                </div>
+                                <span class="skill-level">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="75"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Aplicações móveis responsivas e aplicações nativas.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-cogs"></i> Instalação de Software
+                                </div>
+                                <span class="skill-level">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="95"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Instalação e configuração de sistemas operativos e software aplicacional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Networks & Security Skills -->
+            <div id="networks-skills" class="skills-content">
+                <div class="skills-category">
+                    <h3><i class="fas fa-shield-alt"></i> Redes & Segurança Informática</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-wifi"></i> Configuração de Redes
+                                </div>
+                                <span class="skill-level">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="88"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Configuração de redes LAN/WAN, routers, switches e pontos de acesso.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-user-shield"></i> Segurança Informática
+                                </div>
+                                <span class="skill-level">82%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="82"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Proteção contra malware, firewalls, criptografia e boas práticas de segurança.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-cloud"></i> Serviços em Cloud
+                                </div>
+                                <span class="skill-level">78%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="78"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Configuração e gestão de serviços cloud (AWS, Azure, Google Cloud).</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-database"></i> Administração de Sistemas
+                                </div>
+                                <span class="skill-level">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="80"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Gestão de servidores, backup de dados e monitorização de sistemas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional Skills -->
+            <div id="professional-skills" class="skills-content">
+                <div class="skills-category">
+                    <h3><i class="fas fa-globe"></i> Competências para Mercado Global</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-comments"></i> Comunicação Multicultural
+                                </div>
+                                <span class="skill-level">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="90"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Experiência em comunicação com clientes internacionais em Português e Inglês.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-tasks"></i> Gestão de Projetos
+                                </div>
+                                <span class="skill-level">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="85"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Planeamento, execução e entrega de projetos tecnológicos dentro do prazo.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-lightbulb"></i> Resolução de Problemas
+                                </div>
+                                <span class="skill-level">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="95"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Análise e solução de problemas técnicos complexos de forma eficiente.</p>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <div class="skill-name">
+                                    <i class="fas fa-handshake"></i> Atendimento ao Cliente
+                                </div>
+                                <span class="skill-level">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-level="92"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray-color);">Atendimento personalizado e suporte técnico com foco na satisfação do cliente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meus Serviços</h2>
+                <p>Soluções tecnológicas completas para empresas e particulares</p>
+            </div>
+            
+            <div class="services-container">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Hardware & Montagem</h3>
+                    <p>Serviços completos de montagem, manutenção e reparação de hardware para todos os tipos de dispositivos.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Montagem personalizada de PCs</li>
+                        <li><i class="fas fa-check-circle"></i> Reparação de laptops e desktops</li>
+                        <li><i class="fas fa-check-circle"></i> Instalação de impressoras e periféricos</li>
+                        <li><i class="fas fa-check-circle"></i> Atualização de componentes</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Desenvolvimento Web</h3>
+                    <p>Criação de websites responsivos, modernos e otimizados para todos os dispositivos e motores de busca.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Websites responsivos e modernos</li>
+                        <li><i class="fas fa-check-circle"></i> Landing pages e portfólios</li>
+                        <li><i class="fas fa-check-circle"></i> Lojas online (e-commerce)</li>
+                        <li><i class="fas fa-check-circle"></i> Sistemas de gestão de conteúdo</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Redes & Conectividade</h3>
+                    <p>Configuração e manutenção de redes informáticas para empresas e residências.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Instalação de redes LAN/WAN</li>
+                        <li><i class="fas fa-check-circle"></i> Configuração de routers e switches</li>
+                        <li><i class="fas fa-check-circle"></i> Redes Wi-Fi seguras e estáveis</li>
+                        <li><i class="fas fa-check-circle"></i> Soluções de segurança de rede</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="services-container" style="margin-top: 30px;">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Segurança & Suporte</h3>
+                    <p>Proteção contra ameaças digitais e suporte técnico contínuo para manter seus sistemas seguros.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Instalação de antivírus e firewalls</li>
+                        <li><i class="fas fa-check-circle"></i> Backup e recuperação de dados</li>
+                        <li><i class="fas fa-check-circle"></i> Suporte técnico remoto e presencial</li>
+                        <li><i class="fas fa-check-circle"></i> Consultoria em segurança informática</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Serviços em Cloud</h3>
+                    <p>Migração, configuração e gestão de serviços em cloud para otimizar a sua infraestrutura tecnológica.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Migração para cloud (AWS, Azure)</li>
+                        <li><i class="fas fa-check-circle"></i> Configuração de armazenamento cloud</li>
+                        <li><i class="fas fa-check-circle"></i> Backup automático em cloud</li>
+                        <li><i class="fas fa-check-circle"></i> Otimização de custos cloud</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Consultoria & Formação</h3>
+                    <p>Consultoria personalizada e formação em tecnologias para empresas e profissionais.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> Consultoria em TI para empresas</li>
+                        <li><i class="fas fa-check-circle"></i> Formação em ferramentas digitais</li>
+                        <li><i class="fas fa-check-circle"></i> Planeamento de infraestrutura IT</li>
+                        <li><i class="fas fa-check-circle"></i> Otimização de processos tecnológicos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meus Projetos</h2>
+                <p>Uma seleção dos meus trabalhos mais relevantes em hardware, software e desenvolvimento web</p>
+            </div>
+            
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="hardware">Hardware</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="networks">Redes</button>
+                <button class="filter-btn" data-filter="software">Software</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card" data-category="hardware">
+                    <div class="project-img">
+                        <img src="../img/20240312_171445-1@-1855959018.jpg" alt="Laboratório de Hardware">
+                    </div>
+                    <div class="project-content">
+                        <h3>Laboratório de Hardware</h3>
+                        <p>Implementação completa de um laboratório de hardware para uma escola técnica, incluindo 20 estações de trabalho, servidor local e sistema de backup.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Montagem de PCs</span>
+                            <span class="tech-tag">Redes LAN</span>
+                            <span class="tech-tag">Servidores</span>
+                            <span class="tech-tag">Backup</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="fotos.html" class="project-link"><i class="fas fa-images"></i> Fotos</a>
+                            <a href="detalhes.html" class="project-link"><i class="fas fa-info-circle"></i> Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="web">
+                    <div class="project-img">
+                        <img src="../img/layout-responsivo-para-web.jpeg" alt="Website Corporativo">
+                    </div>
+                    <div class="project-content">
+                        <h3>Website Corporativo Responsivo</h3>
+                        <p>Desenvolvimento de um website corporativo completo com design responsivo, sistema de gestão de conteúdo e integração com redes sociais.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">WordPress</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Ver Site</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Código</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" data-category="networks">
+                    <div class="project-img">
+                        <img src="../img/Switch-de-rede-por-que-e-fundamental-para-sua-infraestrutura-de-TI-2.png" alt="Rede Empresarial">
+                    </div>
+                    <div class="project-content">
+                        <h3>Infraestrutura de Rede Empresarial</h3>
+                        <p>Implementação de uma rede empresarial segura e escalável para uma empresa com 50 funcionários, incluindo VLANs, firewall e sistema de monitorização.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Cisco</span>
+                            <span class="tech-tag">VLAN</span>
+                            <span class="tech-tag">Firewall</span>
+                            <span class="tech-tag">Wi-Fi</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-file-alt"></i> Case Study</a>
+                            <a href="#" class="project-link"><i class="fas fa-diagram-project"></i> Diagrama</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projetos de Software Adicionados -->
+                <div class="project-card" data-category="software">
+                    <div class="project-img">
+                        <img src="../img/windows-ninite-choose-programs.png" alt="Instalação de Software Avançado">
+                    </div>
+                    <div class="project-content">
+                        <h3>Instalação & Configuração Avançada de Software</h3>
+                        <p>Serviços especializados em instalação, configuração e otimização de software empresarial e técnico.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Windows Server</span>
+                            <span class="tech-tag">Linux</span>
+                            <span class="tech-tag">SQL Server</span>
+                            <span class="tech-tag">VMware</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" class="project-link show-software-details">
+                                <i class="fas fa-info-circle"></i> Ver Serviços
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="software">
+                    <div class="project-img">
+                        <img src="../img/Untitled-design-16.png" alt="Microsoft Office Avançado">
+                    </div>
+                    <div class="project-content">
+                        <h3>Microsoft Office - Usos Avançados</h3>
+                        <p>Configuração avançada, macros, automação e integração de pacotes Office para produtividade empresarial.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Excel Avançado</span>
+                            <span class="tech-tag">VBA Macros</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">Power Automate</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" class="project-link show-software-details">
+                                <i class="fas fa-info-circle"></i> Ver Serviços
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="software">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Software Especializado">
+                    </div>
+                    <div class="project-content">
+                        <h3>Software Especializado & Setorial</h3>
+                        <p>Instalação e configuração de software especializado para diferentes setores (saúde, educação, construção).</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">AutoCAD</span>
+                            <span class="tech-tag">QuickBooks</span>
+                            <span class="tech-tag">SAP</span>
+                            <span class="tech-tag">CRM</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="javascript:void(0)" class="project-link show-software-details">
+                                <i class="fas fa-info-circle"></i> Ver Serviços
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactos</h2>
+                <p>Entre em contacto por qualquer canal. Respondo rapidamente a todas as mensagens</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>Envie-me um email diretamente</p>
+                            <a href="mailto:heltondambe@gmail.com">heltondambe@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telefone / WhatsApp</h3>
+                            <p>Ligue ou envie uma mensagem</p>
+                            <a href="tel:+258834566849">+258 83 456 6849</a><br>
+                            <a href="https://wa.me/258870404777">+258 87 040 4777 (WhatsApp)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Localização</h3>
+                            <p>Disponível para trabalhos em Moçambique e remotamente para projetos internacionais</p>
+                            <p>Moçambique</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link linkedin" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link github" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 25px; color: var(--dark-color);">Envie-me uma mensagem</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefone (opcional)</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Assunto *</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                        <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray-color); text-align: center;">
+                            Responderei no prazo máximo de 24 horas
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-laptop-code"></i>
+                    Helton<span>Dambe</span>
+                </div>
+                
+                <!-- CORREÇÃO AQUI: Adicionado os links que estavam faltando -->
+                <div class="footer-links">
+                    <a href="#home">Início</a>
+                    <a href="#about">Sobre Mim</a>
+                    <a href="#skills">Competências</a>
+                    <a href="#services">Serviços</a>
+                    <a href="#projects">Projetos</a>
+                    
+                    <a href="#contact">Contactos</a>
+                </div>
+                
+                <div class="social-links" style="justify-content: center; margin-bottom: 30px;">
+                    <a href="#" class="social-link linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link github">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+                
+                <p class="copyright">
+                    &copy; 2023 Helton Dambe - Engenheiro Informático & Técnico de TI. Todos os direitos reservados.<br>
+                    Especializado em hardware, software, redes e desenvolvimento web para Moçambique e mercado internacional.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalhes de Software -->
+    <div id="softwareDetailsModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 id="modalTitle">Serviços Avançados de Software</h2>
+            <div class="modal-body">
+                <div class="software-categories">
+                    <!-- Categoria 1 -->
+                    <div class="software-category">
+                        <h3><i class="fas fa-desktop"></i> Instalação & Configuração</h3>
+                        <div class="service-list">
+                            <div class="service-item">
+                                <h4><i class="fas fa-windows"></i> Sistemas Operativos</h4>
+                                <ul>
+                                    <li>Instalação limpa do Windows 10/11</li>
+                                    <li>Configuração de domínio empresarial</li>
+                                    <li>Instalação de servidores (Windows Server, Linux)</li>
+                                    <li>Virtualização com VMware/Hyper-V</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-file-excel"></i> Microsoft Office</h4>
+                                <ul>
+                                    <li>Instalação completa do Office 365/2021</li>
+                                    <li>Configuração de Exchange/Outlook</li>
+                                    <li>Macros e automação com VBA</li>
+                                    <li>Power BI e Power Automate</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-database"></i> Bases de Dados</h4>
+                                <ul>
+                                    <li>Instalação de SQL Server, MySQL, PostgreSQL</li>
+                                    <li>Configuração de backup automático</li>
+                                    <li>Otimização de performance</li>
+                                    <li>Migração de dados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Categoria 2 -->
+                    <div class="software-category">
+                        <h3><i class="fas fa-sync-alt"></i> Atualização & Manutenção</h3>
+                        <div class="service-list">
+                            <div class="service-item">
+                                <h4><i class="fas fa-arrow-up"></i> Atualizações</h4>
+                                <ul>
+                                    <li>Atualização segura do Windows</li>
+                                    <li>Migração entre versões do Office</li>
+                                    <li>Atualização de drivers e firmware</li>
+                                    <li>Patch management empresarial</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-tools"></i> Manutenção Preventiva</h4>
+                                <ul>
+                                    <li>Limpeza de registo do Windows</li>
+                                    <li>Otimização de desempenho</li>
+                                    <li>Remoção de malware e vírus</li>
+                                    <li>Gestão de espaço em disco</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-shield-alt"></i> Segurança</h4>
+                                <ul>
+                                    <li>Instalação de antivírus empresarial</li>
+                                    <li>Configuração de firewall</li>
+                                    <li>Encriptação de disco (BitLocker)</li>
+                                    <li>Backup automático de dados</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Categoria 3 -->
+                    <div class="software-category">
+                        <h3><i class="fas fa-cogs"></i> Software Especializado</h3>
+                        <div class="service-list">
+                            <div class="service-item">
+                                <h4><i class="fas fa-industry"></i> Setorial</h4>
+                                <ul>
+                                    <li>Software médico/hospitalar</li>
+                                    <li>Sistemas de gestão escolar</li>
+                                    <li>AutoCAD e software de engenharia</li>
+                                    <li>Software contabilístico (QuickBooks, Sage)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-chart-line"></i> Business Intelligence</h4>
+                                <ul>
+                                    <li>Configuração de dashboards</li>
+                                    <li>Integração de dados empresariais</li>
+                                    <li>Relatórios automatizados</li>
+                                    <li>Análise de dados com Power BI</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="service-item">
+                                <h4><i class="fas fa-cloud"></i> Cloud & SaaS</h4>
+                                <ul>
+                                    <li>Configuração de Microsoft 365</li>
+                                    <li>Google Workspace empresarial</li>
+                                    <li>Software como Serviço (SaaS)</li>
+                                    <li>Migração para cloud</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-cta">
+                    <h3><i class="fas fa-phone-alt"></i> Precisa de Ajuda com Software?</h3>
+                    <p>Entre em contacto para serviços personalizados de instalação, configuração e suporte de software.</p>
+                    <div class="cta-buttons">
+                        <a href="tel:+258834566849" class="btn btn-primary">
+                            <i class="fas fa-phone"></i> Ligar Agora
+                        </a>
+                        <a href="https://wa.me/258870404777" class="btn btn-success" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Dark/Light Mode Toggle
+        const themeToggle = document.querySelector('.theme-toggle');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        
+        // Typewriter Effect
+        const typewriterElement = document.getElementById('typewriter-text');
+        const texts = [
+            "Montagem e manutenção de hardware",
+            "Desenvolvimento web e software",
+            "Configuração de redes e segurança",
+            "Soluções tecnológicas completas",
+            "Suporte técnico especializado"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+        
+        function typeWriter() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                // Deleting text
+                typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                // Writing text
+                typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+            
+            // Check if text is complete
+            if (!isDeleting && charIndex === currentText.length) {
+                // Pause at the end
+                isDeleting = true;
+                typingSpeed = 1500;
+            } else if (isDeleting && charIndex === 0) {
+                // Move to next text
+                isDeleting = false;
+                textIndex++;
+                if (textIndex === texts.length) textIndex = 0;
+                typingSpeed = 500;
+            }
+            
+            setTimeout(typeWriter, typingSpeed);
+        }
+        
+        // Start typewriter effect
+        setTimeout(typeWriter, 1000);
+        
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        
+        function animateSkillBars() {
+            skillBars.forEach(bar => {
+                const level = bar.getAttribute('data-level');
+                const isInView = bar.getBoundingClientRect().top < window.innerHeight * 0.9;
+                
+                if (isInView && !bar.style.width) {
+                    bar.style.width = `${level}%`;
+                }
+            });
+        }
+        
+        // Skills Tabs
+        const skillsTabs = document.querySelectorAll('.skills-tab');
+        const skillsContents = document.querySelectorAll('.skills-content');
+        
+        skillsTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                skillsTabs.forEach(t => t.classList.remove('active'));
+                skillsContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(`${tabId}-skills`).classList.add('active');
+                
+                // Animate skill bars in the active tab
+                setTimeout(animateSkillBars, 300);
+            });
+        });
+        
+        // Project filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || filterValue === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real implementation, you would send this data to a server
+            // For now, we'll simulate sending and show a success message
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert(`Obrigado, ${name}! Sua mensagem foi enviada com sucesso. Entrarei em contacto em breve através do email ${email} ou telefone ${phone || 'não fornecido'}.`);
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize skill bars on page load
+        window.addEventListener('load', () => {
+            // Animate skill bars in the active tab
+            setTimeout(animateSkillBars, 500);
+        });
+        
+        // Animate elements on scroll
+        window.addEventListener('scroll', () => {
+            animateSkillBars();
+        });
+        
+        // Modal de Software
+        const softwareModal = document.getElementById('softwareDetailsModal');
+        const modalClose = document.querySelector('#softwareDetailsModal .modal-close');
+        const showSoftwareButtons = document.querySelectorAll('.show-software-details');
+        
+        // Abrir modal quando clicar em "Ver Serviços"
+        showSoftwareButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                softwareModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Fechar modal
+        if (modalClose) {
+            modalClose.addEventListener('click', function() {
+                softwareModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        }
+        
+        // Fechar modal clicando fora
+        window.addEventListener('click', function(event) {
+            if (event.target === softwareModal) {
+                softwareModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Fechar com tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && softwareModal.style.display === 'flex') {
+                softwareModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Estilos para o modal de software
+        const style = document.createElement('style');
+        style.textContent = `
+            .software-categories {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 30px;
+            }
+            
+            .software-category h3 {
+                color: var(--primary-color);
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid var(--primary-color);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .service-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            
+            .service-item {
+                background: rgba(0, 102, 204, 0.05);
+                padding: 20px;
+                border-radius: var(--border-radius);
+                border-left: 4px solid var(--primary-color);
+            }
+            
+            .dark-mode .service-item {
+                background: rgba(0, 102, 204, 0.1);
+            }
+            
+            .service-item h4 {
+                color: var(--dark-color);
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .dark-mode .service-item h4 {
+                color: var(--light-color);
+            }
+            
+            .service-item ul {
+                list-style: none;
+                padding-left: 10px;
+            }
+            
+            .service-item li {
+                margin-bottom: 8px;
+                padding-left: 20px;
+                position: relative;
+                color: var(--gray-color);
+            }
+            
+            .dark-mode .service-item li {
+                color: #cbd5e1;
+            }
+            
+            .service-item li:before {
+                content: "✓";
+                position: absolute;
+                left: 0;
+                color: var(--primary-color);
+                font-weight: bold;
+            }
+            
+            .contact-cta {
+                background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+                color: white;
+                padding: 30px;
+                border-radius: var(--border-radius);
+                text-align: center;
+                margin-top: 30px;
+            }
+            
+            .contact-cta h3 {
+                color: white;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .contact-cta p {
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 25px;
+            }
+            
+            .cta-buttons {
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .btn-success {
+                background-color: #25D366;
+                color: white;
+            }
+            
+            .btn-success:hover {
+                background-color: #1da851;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
